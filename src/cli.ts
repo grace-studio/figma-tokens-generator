@@ -53,6 +53,7 @@ async function generate(entry) {
         allowedCollections: entry.allowedCollections ?? [],
         excludeRemoteVariables: entry.excludeRemoteVariables ?? false,
         colorFormat: entry.colorFormat ?? 'rgb',
+        addVariablePrefix: entry.addVariablePrefix ?? false,
       });
       break;
 

@@ -13,7 +13,9 @@
     "build": "tsc",
     "start": "node dist/cli.js",
     "prepack": "npm run build",
-    "postversion": "git push && git push --tags"
+    "postversion": "git push && git push --tags",
+    "new-beta": "npm version prerelease --preid=beta",
+    "publish-beta": "npm publish --tag beta"
   },
   "dependencies": {
     "axios": "^1.0.0",

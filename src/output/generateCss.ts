@@ -9,6 +9,7 @@ export interface GenerateCssOptions {
   allowedCollections?: string[];
   excludeRemoteVariables?: boolean;
   colorFormat?: 'rgb' | 'rgba' | 'hex' | 'hexa' | 'hsl' | 'hsla';
+  addVariablePrefix?: boolean;
 }
 
 function isAliasValue(value: any): value is FigmaAliasValue {
@@ -19,7 +20,7 @@ export function generateCssFromTokens(
   tokens: FigmaVariablesResponse,
   options: GenerateCssOptions = {}
 ): string {
-  const {excludeRemoteVariables, colorFormat} = options;
+  const {excludeRemoteVariables, colorFormat, addVariablePrefix} = options;
   const allowedCollections = options.allowedCollections || [];
 
   const variables = Object.values(tokens.meta.variables || {});
@@ -42,7 +43,10 @@ export function generateCssFromTokens(
   variables.forEach((v) => {
     if (excludeRemoteVariables && v.remote === true) return;
 
-    const cssName = v.name.replace(/\//g, '-').replace(/\s+/g, '-');
+    let cssName = v.name.replace(/\//g, '-').replace(/\s+/g, '-');
+    if (addVariablePrefix) {
+      cssName = v.resolvedType.toLocaleLowerCase() + '-' + cssName;
+    }
 
     const modeIds = Object.keys(v.valuesByMode || {});
     const matchingModeIds = modeIds.filter((modeId) => modes[modeId]);
@@ -50,7 +54,6 @@ export function generateCssFromTokens(
     if (!modeIds.length || matchingModeIds.length === 0) {
       const formattedValue = formatVariableValue(v, colorFormat);
       if (formattedValue) {
-        // css += `  --${cssName}: ${formattedValue};\n`;
         rootVars.push(`  --${cssName}: ${formattedValue};`);
       }
     } else {
