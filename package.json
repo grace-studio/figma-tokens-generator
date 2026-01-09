@@ -1,17 +1,19 @@
 {
   "name": "@grace-studio/figma-tokens-generator",
-  "version": "1.0.0",
+  "version": "1.0.1-beta.0",
   "main": "dist/index.js",
   "bin": {
     "figma-tokens": "dist/cli.js"
   },
-  "files": ["dist/**/*"],
+  "files": [
+    "dist/**/*"
+  ],
   "type": "module",
   "scripts": {
     "build": "tsc",
     "start": "node dist/cli.js",
-    "prepack":"npm run build",
-    "postversion":"git push && git push --tags"
+    "prepack": "npm run build",
+    "postversion": "git push && git push --tags"
   },
   "dependencies": {
     "axios": "^1.0.0",
