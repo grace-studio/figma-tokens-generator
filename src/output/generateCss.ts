@@ -35,7 +35,8 @@ export function generateCssFromTokens(
     });
   });
 
-  let css = ':root {\n';
+  let css = '';
+  const rootVars: string[] = [];
   const themeVars: Record<string, string[]> = {};
 
   variables.forEach((v) => {
@@ -49,7 +50,8 @@ export function generateCssFromTokens(
     if (!modeIds.length || matchingModeIds.length === 0) {
       const formattedValue = formatVariableValue(v, colorFormat);
       if (formattedValue) {
-        css += `  --${cssName}: ${formattedValue};\n`;
+        // css += `  --${cssName}: ${formattedValue};\n`;
+        rootVars.push(`  --${cssName}: ${formattedValue};`);
       }
     } else {
       matchingModeIds.forEach((modeId) => {
@@ -74,7 +76,11 @@ export function generateCssFromTokens(
     }
   });
 
-  css += '}\n\n';
+  if (rootVars.length > 0) {
+    css += ':root {\n';
+    css += rootVars.join('\n');
+    css += '\n}\n\n';
+  }
 
   Object.entries(themeVars).forEach(([themeName, entries]) => {
     css += `.theme-${themeName} {\n`;
